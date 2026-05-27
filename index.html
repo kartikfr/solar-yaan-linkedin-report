@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Solar Yaan · LinkedIn Report — xto100x Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{
+  --ink:#0A0E1A;--ink2:#1C2540;
+  --orange:#F5620F;--amber:#F0A500;--gold:#FFD166;--sky:#4FC3F7;
+  --bg:#F4F3EF;--card:#FFFFFF;--border:#E0DDDA;
+  --muted:#6B6966;--text:#1C1B18;--text2:#4A4845;
+  --green:#059669;--red:#DC2626;--green-bg:#ECFDF5;--red-bg:#FEF2F2;
+  --r:14px;--sh:0 2px 8px rgba(0,0,0,.05),0 8px 32px rgba(0,0,0,.04);
+  --sh2:0 4px 16px rgba(0,0,0,.10),0 16px 48px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1,"liga" 1,"calt" 1}
+
+/* ── HEADER ── */
+.hdr{background:var(--ink);position:sticky;top:0;z-index:200;border-bottom:2px solid rgba(245,98,15,.4)}
+.hdr-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;min-height:72px;padding:0 28px;gap:0}
+.hdr-logo-wrap{display:flex;align-items:center;gap:0;padding:7px 16px;background:rgba(255,255,255,.96);border-radius:10px;margin-right:24px;flex-shrink:0}
+.hdr-logo{height:38px;width:auto;display:block}
+.hdr-divider{width:1px;height:36px;background:rgba(255,255,255,.12);margin:0 20px;flex-shrink:0}
+.hdr-agency{display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.ag-name{font-family:'Inter',sans-serif;font-size:19px;font-weight:900;color:#fff;letter-spacing:-.3px;line-height:1}
+.ag-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-top:2px}
+.hdr-center{flex:1;padding:0 24px}
+.hdr-cl h1{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.hdr-cl p{font-size:13px;color:rgba(255,255,255,.6);font-weight:500;margin-top:3px;letter-spacing:.2px}
+.hdr-badges{display:flex;gap:10px;flex-shrink:0}
+.bdg{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.bdg-g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.82)}
+.bdg-w{background:rgba(245,98,15,.22);border:1px solid rgba(245,98,15,.38);color:#FDB887}
+
+/* ── HERO BANNER ── */
+.hero{background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 60%,#1a3a5c 100%);padding:30px 28px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,98,15,.15) 0%,transparent 68%);pointer-events:none}
+.hero-in{max-width:1440px;margin:0 auto;position:relative;z-index:1}
+.hero-ttl{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:18px}
+.hero-nums{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.02)}
+.hn{padding:26px 28px;border-right:1px solid rgba(255,255,255,.08);position:relative}
+.hn:last-child{border-right:none}
+.hn-lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px}
+.hn-val{font-size:42px;font-weight:800;line-height:1;color:#fff;margin-bottom:10px;letter-spacing:-.5px}
+.hn-val.acc{color:var(--gold)}
+.hn-sub{font-size:13px;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:500}
+.hchip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:5px}
+.hchip-up{background:rgba(5,150,105,.32);color:#4ADE80}
+.hchip-dn{background:rgba(220,38,38,.28);color:#FCA5A5}
+
+/* ── MAIN ── */
+.main{max-width:1440px;margin:0 auto;padding:28px 28px 80px}
+
+/* ── PERIOD SELECTOR (replaces flat tabs) ── */
+.tabs-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;box-shadow:var(--sh);margin-bottom:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tabs-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+/* native select styled as pill */
+.period-select{flex:1;min-width:180px;max-width:360px;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6966' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center;border:1.5px solid var(--border);border-radius:10px;padding:10px 40px 10px 14px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.period-select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,98,15,.12)}
+.period-select:hover{border-color:var(--text2)}
+/* active period badge */
+.period-now-badge{display:flex;align-items:center;gap:8px;background:rgba(245,98,15,.09);border:1.5px solid rgba(245,98,15,.28);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--orange);white-space:nowrap;flex-shrink:0}
+.period-now-badge span{font-weight:500;color:var(--text2);font-size:12px}
+/* legacy .tab kept for any fallback references */
+.tab{display:none}
+
+/* ── SECTION LABEL ── */
+.sl{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sl-line{flex:1;border:none;border-top:1px solid var(--border)}
+.sl-fix{max-width:28px}
+
+/* ── TOOLTIP ── */
+.tw{position:relative;display:inline-flex}
+.tb{display:none;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6;width:240px;z-index:500;box-shadow:0 8px 32px rgba(0,0,0,.35);pointer-events:none;font-family:'Inter',sans-serif;font-weight:400}
+.tb::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink)}
+.tw:hover .tb{display:block}
+.ii{width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.07);color:var(--muted);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:help;border:1px solid var(--border);flex-shrink:0;transition:all .15s}
+.ii:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ── HORIZONTAL COMPARISON STRIP ── */
+.hcomp{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:26px}
+.hcomp-inner{min-width:600px}
+.hcomp-head{display:grid;grid-template-columns:210px 1fr 1fr;border-bottom:2px solid var(--border);background:var(--bg)}
+.hcomp-head-cell{padding:16px 22px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
+.hcomp-head-cell.now-head{color:var(--orange);border-left:3px solid var(--orange)}
+.hcomp-head-cell.comp-head{color:var(--ink2);border-left:1px solid var(--border)}
+.hcomp-head-cell.label-head{color:var(--muted)}
+.hcomp-dates{font-size:12px;font-weight:500;color:var(--text2);display:inline;text-transform:none;letter-spacing:0}
+.hcomp-row{display:grid;grid-template-columns:210px 1fr 1fr;border-bottom:1px solid var(--border);transition:background .1s}
+.hcomp-row:last-child{border-bottom:none}
+.hcomp-row:hover{background:#FAFAF8}
+.hcomp-row.alt{background:#FAFAF8}
+.hcomp-row.alt:hover{background:#F5F4F0}
+.hc-label{padding:20px 22px;display:flex;flex-direction:column;gap:5px;justify-content:center}
+.hc-lbl{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.hc-desc{font-size:12px;font-weight:400;color:var(--muted);line-height:1.45}
+.hc-now{padding:20px 26px;border-left:3px solid var(--orange);display:flex;align-items:center;gap:22px;flex-wrap:nowrap}
+.hc-comp{padding:20px 26px;border-left:1px solid var(--border);display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
+.hc-val{font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1;color:var(--text);min-width:82px;flex-shrink:0}
+.hc-val.orange{color:var(--orange)}
+.hc-avg{font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.hc-delta{font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.hc-delta.up{color:var(--green);background:var(--green-bg)}
+.hc-delta.dn{color:var(--red);background:var(--red-bg)}
+
+/* ── ALL SLOTS TABLE ── */
+.all-slots{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:26px}
+.all-slots-hdr{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.as-title{font-size:19px;font-weight:700;color:var(--text)}
+.as-sub{font-size:14px;color:var(--muted);margin-top:3px}
+.slots-table{width:100%;border-collapse:collapse}
+.slots-table thead th{background:var(--bg);padding:12px 20px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+.slots-table tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}
+.slots-table tbody tr:hover{background:#FFF8F4}
+.slots-table tbody tr:last-child{border-bottom:none}
+.slots-table tbody tr.current-row{background:linear-gradient(90deg,rgba(245,98,15,.06),transparent)}
+.slots-table tbody tr.active-row{background:#F0F4FF}
+.slots-table td{padding:16px 20px;font-weight:500;white-space:nowrap;font-size:15px}
+.td-slot{font-weight:700;font-size:14px;color:var(--text2)}
+.td-slot-now{color:var(--orange);font-weight:800;font-size:14px}
+.td-big{font-size:17px;font-weight:700;color:var(--text)}
+.td-med{font-size:15px;font-weight:600;color:var(--text2)}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:5px;display:inline-block}
+.chip-up{background:var(--green-bg);color:var(--green)}
+.chip-dn{background:var(--red-bg);color:var(--red)}
+.now-tag{background:rgba(245,98,15,.12);color:var(--orange);font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── BEST DAY ── */
+.best-day{background:linear-gradient(135deg,#FFF8F0,#FFF4E6);border:1px solid rgba(245,98,15,.2);border-radius:var(--r);padding:20px 24px;margin-bottom:26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.bd-ico{font-size:36px;flex-shrink:0}
+.bd-txt{flex:1;min-width:160px}
+.bd-title{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.bd-sub{font-size:14px;color:var(--text2);font-weight:500}
+.bd-nums{display:flex;gap:12px;flex-wrap:wrap}
+.bdn{padding:13px 20px;background:white;border-radius:10px;border:1px solid var(--border)}
+.bdn-l{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.bdn-v{font-size:28px;font-weight:800;line-height:1;color:var(--orange);letter-spacing:-.3px}
+
+/* ── WoW ── */
+.wow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.wow-c{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sh)}
+.wow-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px}
+.wow-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:nowrap}
+.wow-w1{font-size:22px;font-weight:700;line-height:1;color:var(--text2);letter-spacing:-.3px;white-space:nowrap}
+.wow-arr{font-size:18px;color:var(--muted);flex-shrink:0}
+.wow-w2{font-size:30px;font-weight:800;line-height:1;color:var(--text);letter-spacing:-.5px;white-space:nowrap}
+.wow-meta{font-size:12px;color:var(--muted);line-height:1.5;font-weight:500;margin-top:6px}
+
+/* ── CHARTS ── */
+.charts-main{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-bottom:16px;min-width:0}
+.charts-sub{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px;min-width:0}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;box-shadow:var(--sh);min-width:0;overflow:hidden}
+.cc-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:10px}
+.cc-title{font-size:17px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:4px;letter-spacing:-.2px;flex-wrap:wrap}
+.cc-sub{font-size:14px;color:var(--muted);font-weight:500}
+.ob-bdg{background:rgba(245,98,15,.1);border:1px solid rgba(245,98,15,.25);color:var(--orange);font-size:12px;font-weight:700;padding:5px 12px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+/* ensure canvas never overflows its container */
+canvas{max-width:100%!important;display:block}
+
+/* ── DETAIL TABLE ── */
+.tbl-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin-bottom:26px}
+.tbl-hdr{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tbl-title{font-size:18px;font-weight:700;color:var(--text)}
+.tbl-sub{font-size:14px;color:var(--muted);margin-top:3px}
+.tbl-tog{background:none;border:1px solid var(--border);color:var(--text2);font-family:'Inter',sans-serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:7px;cursor:pointer;transition:all .15s}
+.tbl-tog:hover{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+.tbl-body{overflow-x:auto;max-height:360px;overflow-y:auto}
+.tbl-body.hide{display:none}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--bg);padding:12px 18px;text-align:left;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);position:sticky;top:0;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:hover{background:var(--bg)}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:13px 18px;font-size:15px;font-weight:600;white-space:nowrap}
+.td-date{color:var(--text2);font-weight:700;font-size:14px}
+.td-nn{font-size:16px;font-weight:700;color:var(--text)}
+.td-er2{font-weight:800;color:var(--ink2)}
+.tr-best{background:#FFF8F4!important}
+
+/* ── EXPORT ── */
+.exp-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--sh)}
+.exp-ttl{font-size:18px;font-weight:700;color:var(--text)}
+.exp-sub{font-size:14px;color:var(--muted);margin-top:3px}
+.exp-btns{display:flex;gap:10px}
+.btn{display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;font-family:'Inter',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .2s;white-space:nowrap;letter-spacing:-.1px}
+.btn-g{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.btn-g:hover{background:var(--border)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-or{background:var(--orange);color:#fff}
+.btn-or:hover{background:#e0550c;transform:translateY(-1px)}
+
+.footer{text-align:center;padding:28px;font-size:14px;color:var(--muted);border-top:1px solid var(--border);margin-top:12px;font-weight:500}
+.footer strong{color:var(--text2)}
+
+/* ── INTRO SPLASH ── */
+#intro-splash{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden}
+#intro-splash::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(245,98,15,.18) 0%,transparent 70%)}
+.splash-logo-wrap{background:rgba(255,255,255,.96);border-radius:16px;padding:14px 28px;margin-bottom:32px;opacity:0;transform:translateY(24px)}
+.splash-logo{height:56px;width:auto;display:block}
+.splash-brand{font-family:'Inter',sans-serif;font-size:36px;font-weight:900;color:#fff;letter-spacing:-.5px;opacity:0;transform:translateY(20px);margin-bottom:6px;text-align:center}
+.splash-brand span{color:var(--orange)}
+.splash-sub{font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);opacity:0;transform:translateY(16px);margin-bottom:48px;text-align:center}
+.splash-bar{width:200px;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;opacity:0}
+.splash-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--amber));border-radius:2px}
+.splash-dots{display:flex;gap:10px;margin-top:20px;opacity:0}
+.splash-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.splash-dot.active-dot{background:var(--orange)}
+
+/* ── PERIOD COMPARISON — improved ── */
+.hcomp-row-mini{grid-column:1/-1;padding:0 22px 16px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-bar-item{flex:1;min-width:100px}
+.mini-bar-label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.mini-bar-track{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;position:relative}
+.mini-bar-fill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.mini-bar-fill.orange{background:var(--orange)}
+.mini-bar-fill.grey{background:#94A3B8}
+.mini-bar-vals{display:flex;justify-content:space-between;margin-top:4px}
+.mini-bar-val{font-size:12px;font-weight:700;color:var(--text2)}
+
+/* ── hc-desc nowrap fix ── */
+.hc-desc{font-size:12px;font-weight:400;color:var(--muted);line-height:1.45;white-space:normal;word-break:break-word;max-width:180px}
+/* period micro-label: hidden on desktop (column headers do that job) */
+.hc-period-lbl{display:none}
+/* hc-vals-row: transparent wrapper on desktop */
+.hc-vals-row{display:contents}
+
+/* PRINT */
+@media print{
+  .exp-bar,.hdr-badges{display:none!important}
+  body{background:white}
+  .main{padding:12px}
+  .hero{padding:18px 12px}
+  .tbl-body.hide{display:block!important}
+  .cc,.hcomp-row,.slots-table tr{break-inside:avoid}
+  .hdr{position:relative}
+}
+
+/* ── RESPONSIVE ────────────────────────────────────── */
+
+/* 1200px – charts stack, hero & wow go 2-col */
+@media(max-width:1200px){
+  .charts-main{grid-template-columns:1fr}
+  .hero-nums{grid-template-columns:repeat(2,1fr)}
+  .wow-grid{grid-template-columns:repeat(2,1fr)}
+  .hn-val{font-size:38px}
+}
+
+/* 1024px – tighten padding, slim comparison columns */
+@media(max-width:1024px){
+  .hdr-in{padding:0 20px}
+  .main{padding:22px 20px 64px}
+  .hero{padding:22px 20px 20px}
+  .hcomp-head,.hcomp-row{grid-template-columns:190px 1fr 1fr}
+  .hc-val{font-size:28px}
+  .hc-now,.hc-comp{padding:17px 18px;gap:16px}
+  .hn-val{font-size:36px}
+}
+
+/* 900px – sub-charts stack; comparison scrolls horizontally */
+@media(max-width:900px){
+  .charts-main{grid-template-columns:1fr}
+  .charts-sub{grid-template-columns:1fr}
+  .hcomp-inner{min-width:560px}
+  .hcomp-head,.hcomp-row{grid-template-columns:170px 1fr 1fr}
+  .hc-val{font-size:26px;min-width:70px}
+  .hc-now,.hc-comp{padding:16px 16px;gap:12px}
+  .hc-avg{font-size:12px}
+}
+
+/* 768px – hide badges, tighten header & layout */
+@media(max-width:768px){
+  /* header */
+  .hdr-badges{display:none}
+  .hdr-cl p{display:none}
+  .hdr-center{padding:0 12px}
+  .hdr-cl h1{font-size:17px}
+
+  /* hero */
+  .hero{padding:18px 16px}
+  .hero-ttl{letter-spacing:1.5px;font-size:11px}
+  .hero-nums{grid-template-columns:repeat(2,1fr)}
+  .hn{padding:18px 18px}
+  .hn-val{font-size:32px;letter-spacing:-.3px}
+  .hn-lbl{font-size:10px;letter-spacing:1px;margin-bottom:6px}
+  .hn-sub{font-size:12px;gap:6px}
+  .hchip{font-size:11px;padding:2px 8px}
+
+  /* main */
+  .main{padding:16px 16px 60px}
+
+  /* period selector — tablet */
+  .tabs-wrap{padding:10px 14px;gap:10px}
+  .period-select{font-size:14px}
+  .period-now-badge{font-size:13px}
+
+  /* comparison scrollable */
+  .hcomp-inner{min-width:520px}
+  .hcomp-head,.hcomp-row{grid-template-columns:155px 1fr 1fr}
+  .hc-val{font-size:22px;min-width:58px}
+
+  /* wow */
+  .wow-grid{grid-template-columns:repeat(2,1fr)}
+
+  /* best day */
+  .best-day{flex-direction:column;align-items:flex-start}
+
+  /* export */
+  .exp-bar{flex-direction:column;align-items:flex-start}
+  .exp-btns{flex-wrap:wrap}
+
+  /* section lines */
+  .sl{flex-wrap:wrap;gap:6px;font-size:11px;letter-spacing:1.5px}
+}
+
+/* 640px – further tighten type and cards */
+@media(max-width:640px){
+  /* header */
+  .hdr-in{padding:0 14px}
+  .hdr-logo{height:30px}
+  .hdr-logo-wrap{padding:5px 10px;margin-right:14px}
+  .ag-name{font-size:16px}
+  .ag-tag{display:none}
+  .hdr-cl h1{font-size:15px;letter-spacing:0}
+
+  /* hero */
+  .hero{padding:14px}
+  .hn{padding:15px 14px}
+  .hn-val{font-size:28px}
+  .hn-sub{font-size:11px}
+
+  /* main */
+  .main{padding:14px 14px 52px}
+
+  /* period selector — 640px */
+  .period-select{font-size:13px;padding:9px 36px 9px 12px}
+  .period-now-badge{font-size:12px;padding:7px 11px}
+
+  /* wow cards */
+  .wow-c{padding:15px 16px}
+  .wow-lbl{font-size:11px;letter-spacing:.6px;margin-bottom:10px}
+  .wow-w1{font-size:18px}
+  .wow-w2{font-size:24px;letter-spacing:-.3px}
+  .wow-meta{font-size:11px;line-height:1.4}
+
+  /* best day numbers */
+  .bd-nums{gap:8px}
+  .bdn{padding:10px 14px}
+  .bdn-v{font-size:23px}
+  .bdn-l{font-size:10px}
+
+  /* charts */
+  .cc{padding:15px}
+  .cc-title{font-size:15px}
+  .cc-sub{font-size:13px}
+  .ob-bdg{font-size:11px;padding:4px 9px}
+
+  /* slots overview table */
+  .as-title{font-size:16px}
+  .as-sub{font-size:13px}
+  .slots-table thead th{padding:9px 13px;font-size:11px}
+  .slots-table td{padding:12px 13px;font-size:14px}
+  .td-big{font-size:15px}
+  .td-med{font-size:14px}
+
+  /* daily detail table */
+  .tbl-hdr{flex-direction:column;align-items:flex-start;gap:8px}
+  .tbl-tog{font-size:12px;padding:7px 13px}
+  thead th{padding:9px 13px;font-size:11px}
+  tbody td{padding:10px 13px;font-size:14px}
+  .td-nn{font-size:15px}
+
+  /* export */
+  .btn{padding:9px 15px;font-size:13px}
+  .exp-btns{gap:6px}
+  .exp-ttl{font-size:15px}
+  .exp-sub{font-size:13px}
+
+  /* footer */
+  .footer{font-size:13px;padding:20px 16px}
+}
+
+/* 480px – hide agency, shrink header further */
+@media(max-width:480px){
+  .hdr-agency{display:none}
+  .hdr-divider{display:none}
+  .hdr-in{min-height:56px}
+  .hdr-logo-wrap{margin-right:10px}
+  .hdr-logo{height:27px}
+
+  /* hero – keep 2 col */
+  .hero-nums{grid-template-columns:1fr 1fr}
+  .hn{padding:14px 13px}
+  .hn-val{font-size:27px}
+
+  /* wow – keep 2 col but shrink */
+  .wow-grid{grid-template-columns:1fr 1fr}
+  .wow-w1{font-size:16px}
+  .wow-w2{font-size:22px}
+  .wow-meta{font-size:11px}
+
+  /* comparison val */
+  .hc-val{font-size:20px;min-width:52px}
+  .hc-delta{font-size:12px;padding:3px 8px}
+
+  /* best day */
+  .bdn{padding:9px 13px}
+  .bdn-v{font-size:20px}
+
+  /* period selector — 480px: select full width, badge compact */
+  .period-select{font-size:13px}
+  .period-now-badge span{display:none}
+}
+
+/* 380px – single column hero, single column wow */
+@media(max-width:380px){
+  .hero-nums{grid-template-columns:1fr}
+  .hn{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hn:last-child{border-bottom:none}
+  .hn-val{font-size:33px}
+  .wow-grid{grid-template-columns:1fr}
+  .wow-row{flex-wrap:nowrap}
+}
+
+/* ── PERIOD SELECT responsive ── */
+@media(max-width:600px){
+  .tabs-wrap{padding:10px 12px;gap:8px}
+  .period-select{min-width:0;max-width:100%;font-size:13px}
+  .period-now-badge{font-size:12px;padding:7px 10px}
+  .period-now-badge span{display:none}
+}
+@media(max-width:480px){
+  .tabs-wrap{flex-direction:column;align-items:stretch}
+  .period-select{max-width:100%}
+  .period-now-badge{justify-content:center}
+}
+
+/* ── MOBILE COMPARISON STRIP — card layout ≤600px ── */
+@media(max-width:600px){
+  .hcomp{overflow-x:visible;background:transparent;border:none;box-shadow:none;padding:0 4px}
+  .hcomp-inner{min-width:0!important}
+  .hcomp-head{display:none}
+
+  /* each row = self-contained card */
+  .hcomp-row{
+    display:block;
+    padding:14px 16px 12px;
+    margin:0 0 10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--sh);
+  }
+  .hcomp-row:last-child{margin-bottom:0}
+  .hcomp-row.alt{background:var(--card)}
+  .hcomp-row:hover,.hcomp-row.alt:hover{background:var(--card)}
+
+  /* metric label */
+  .hc-label{padding:0 0 10px;border-bottom:1px solid var(--border);margin-bottom:12px}
+  .hc-lbl{font-size:14px}
+  .hc-desc{max-width:100%;font-size:12px;white-space:normal}
+
+  /* values row — flex side-by-side */
+  .hc-vals-row{display:flex;gap:0}
+  .hc-period-lbl{display:block}
+  .hc-now,.hc-comp{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    border:none;
+    padding:0 12px 0 0;
+  }
+  .hc-comp{padding:0 0 0 12px;border-left:1px solid var(--border)}
+  .hc-val{font-size:22px;min-width:0}
+  .hc-avg{font-size:11px}
+  .hc-delta{margin-top:4px;font-size:12px;padding:3px 8px;align-self:flex-start}
+  /* period micro-label */
+  .hc-now .hc-period-lbl{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--orange);margin-bottom:2px}
+  .hc-comp .hc-period-lbl{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+  /* mini bars */
+  .hcomp-row-mini{
+    grid-column:unset;
+    grid-template-columns:1fr 1fr;
+    padding:10px 0 0;
+    margin-top:10px;
+    border-top:1px solid var(--border);
+  }
+
+  /* splash */
+  .splash-brand{font-size:26px}
+  .splash-sub{font-size:12px}
+  .splash-logo{height:40px}
+
+  /* charts */
+  #lineChart,#barChart{height:220px!important}
+  #erChart{height:200px!important}
+
+  /* wow */
+  .wow-c{padding:12px 14px}
+  .wow-w2{font-size:20px}
+  .wow-w1{font-size:15px}
+
+  /* export */
+  .exp-bar{gap:10px}
+}
+
+/* ── 480px fixes ── */
+@media(max-width:480px){
+  .hdr-in{padding:0 12px}
+  .main{padding:12px 12px 48px}
+  .hero{padding:12px}
+  .hn{padding:12px 12px}
+}
+
+/* ── EXTRA-SMALL ≤360px ── */
+@media(max-width:360px){
+  .hcomp-row{padding:12px 12px 10px}
+  /* stack values vertically */
+  .hc-vals-row{flex-direction:column;gap:10px}
+  .hc-now,.hc-comp{flex:none;width:100%;padding:0;border:none}
+  .hc-comp{padding-top:10px;border-top:1px solid var(--border);border-left:none}
+  .hcomp-row-mini{grid-template-columns:1fr}
+  .splash-brand{font-size:22px}
+  .tabs-wrap{padding:8px 10px;gap:6px}
+  .hn-val{font-size:26px}
+  .wow-grid{grid-template-columns:1fr}
+  .hdr-in{padding:0 10px}
+  .main{padding:10px 10px 44px}
+  .hero{padding:10px}
+  #lineChart,#barChart{height:180px!important}
+  #erChart{height:160px!important}
+  /* export buttons stack */
+  .exp-btns{flex-direction:column;width:100%}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO SPLASH -->
+<div id="intro-splash">
+  <div class="splash-logo-wrap" id="splashLogo">
+    <img class="splash-logo" id="splashLogoImg" alt="Solar Yaan"/>
+  </div>
+  <div class="splash-brand" id="splashBrand">Solar <span>Yaan</span></div>
+  <div class="splash-sub" id="splashSub">LinkedIn Performance Report</div>
+  <div class="splash-bar" id="splashBar"><div class="splash-bar-fill" id="splashFill"></div></div>
+  <div class="splash-dots" id="splashDots">
+    <div class="splash-dot active-dot"></div>
+    <div class="splash-dot"></div>
+    <div class="splash-dot"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-logo-wrap">
+      <img class="hdr-logo" src="data:image/webp;base64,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" alt="Solar Yaan"/>
+    </div>
+    <div class="hdr-divider"></div>
+    <div class="hdr-agency">
+      <div class="ag-name">xto100x</div>
+      <div class="ag-tag">Venture</div>
+    </div>
+    <div class="hdr-center">
+      <div class="hdr-cl">
+        <h1>LinkedIn Performance Report</h1>
+        <p>15-Day Slot Comparison &middot; Jan &ndash; Apr 2026 &middot; Managed by xto100x Venture</p>
+      </div>
+    </div>
+    <div class="hdr-badges">
+      <div class="bdg bdg-g">7 Periods &middot; 104 Days</div>
+      <div class="bdg bdg-w">&#128640; Onboarding: Apr 1, 2026</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BANNER -->
+<div class="hero">
+  <div class="hero-in">
+    <div class="hero-ttl">Apr 1&ndash;14, 2026 &mdash; xto100x Managed Period</div>
+    <div class="hero-nums" id="heroNums"></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- PERIOD SELECTOR -->
+  <div class="tabs-wrap">
+    <span class="tabs-label">&#128197; Compare against</span>
+    <select class="period-select" id="periodSelect" onchange="switchSlot(parseInt(this.value),null)"></select>
+    <div class="period-now-badge">&#128640; Apr 1–14 <span>Your period</span></div>
+  </div>
+
+  <!-- HORIZONTAL COMPARISON -->
+  <div class="sl">
+    <div class="sl-line sl-fix"></div>
+    Period Comparison &mdash; <span id="stripLbl" style="color:var(--text);margin:0 5px;font-weight:700">Apr 1&ndash;14 vs Mar 16&ndash;31</span>
+    <div class="tw"><span class="ii">i</span><div class="tb" style="left:0;transform:none">Each row shows one metric. Left column = Apr 1&ndash;14 (your managed period). Right column = selected comparison slot. Delta shows % change.</div></div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="hcomp"><div class="hcomp-inner" id="hcomp"></div></div>
+
+  <!-- ALL SLOTS TABLE -->
+  <div class="sl">
+    <div class="sl-line sl-fix"></div>
+    All 15-Day Slots &mdash; Full Comparison
+    <div class="tw"><span class="ii">i</span><div class="tb" style="left:0;transform:none">All 7 periods since January. Click any row to set it as comparison. Apr 1&ndash;14 highlighted in orange = your managed period.</div></div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="all-slots">
+    <div class="all-slots-hdr">
+      <div>
+        <div class="as-title">15-Day Slot Performance Overview</div>
+        <div class="as-sub">Click any row to compare against Apr 1&ndash;14</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="slots-table"><thead><tr>
+        <th>Month</th><th>Period</th><th>Days</th>
+        <th>Impressions</th><th>Avg/Day</th><th>Unique Reach</th>
+        <th>Clicks</th><th>Reactions</th><th>Avg Eng. Rate</th><th>vs Apr 1&ndash;14</th>
+      </tr></thead><tbody id="slotsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- BEST DAY -->
+  <div class="best-day" id="bestDay"></div>
+
+  <!-- WoW -->
+  <div class="sl">
+    <div class="sl-line sl-fix"></div>
+    Week-over-Week Within Apr 1&ndash;14
+    <div class="tw"><span class="ii">i</span><div class="tb" style="left:0;transform:none">Week 1 = Apr 1&ndash;7. Week 2 = Apr 8&ndash;14. Rising numbers mean strategy is compounding week on week.</div></div>
+    <div class="sl-line"></div>
+  </div>
+  <div class="wow-grid" id="wowGrid"></div>
+
+  <!-- CHARTS -->
+  <div class="sl"><div class="sl-line sl-fix"></div> Performance Charts <div class="sl-line"></div></div>
+  <div class="charts-main">
+    <div class="cc">
+      <div class="cc-hdr">
+        <div>
+          <div class="cc-title">Daily Impressions &mdash; Jan to Apr 2026
+            <div class="tw"><span class="ii">i</span><div class="tb">Orange zone = Apr 1&ndash;14, managed by xto100x. Grey = historical Jan&ndash;Mar data.</div></div>
+          </div>
+          <div class="cc-sub">Orange = xto100x managed period &middot; Grey = historical</div>
+        </div>
+        <div class="ob-bdg">&#128205; xto100x from Apr 1</div>
+      </div>
+      <div style="height:290px"><canvas id="lineChart"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="cc-hdr">
+        <div>
+          <div class="cc-title">Side-by-Side Comparison
+            <div class="tw"><span class="ii">i</span><div class="tb" style="left:0;transform:none">Orange = Apr 1&ndash;14. Grey = selected comparison tab. Updates when you switch tabs.</div></div>
+          </div>
+          <div class="cc-sub" id="barSub">Apr 1&ndash;14 vs Mar 16&ndash;31</div>
+        </div>
+      </div>
+      <div style="height:290px"><canvas id="barChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="charts-sub">
+    <div class="cc">
+      <div class="cc-hdr">
+        <div>
+          <div class="cc-title">Engagement Rate &mdash; All Slots
+            <div class="tw"><span class="ii">i</span><div class="tb">Each bar = one 15-day slot. Orange = Apr 1&ndash;14. Dashed red = LinkedIn avg (2%).</div></div>
+          </div>
+          <div class="cc-sub">All periods &middot; Benchmark = 2% LinkedIn average</div>
+        </div>
+      </div>
+      <div style="height:250px"><canvas id="erChart"></canvas></div>
+    </div>
+    <div class="cc">
+      <div class="cc-hdr">
+        <div>
+          <div class="cc-title">Apr 1&ndash;14 Interaction Mix
+            <div class="tw"><span class="ii">i</span><div class="tb" style="left:0;transform:none">Breakdown of all engagement actions in the xto100x managed period.</div></div>
+          </div>
+          <div class="cc-sub">Post-onboarding engagement composition</div>
+        </div>
+      </div>
+      <div style="height:230px;display:flex;align-items:center;justify-content:center"><canvas id="donutChart" style="max-height:230px;max-width:300px"></canvas></div>
+    </div>
+  </div>
+
+  <!-- DAILY TABLE -->
+  <div class="tbl-card">
+    <div class="tbl-hdr">
+      <div>
+        <div class="tbl-title">Daily Data &mdash; Apr 1&ndash;14, 2026</div>
+        <div class="tbl-sub">14 days post-onboarding &middot; &#127942; = best impression day</div>
+      </div>
+      <button class="tbl-tog" onclick="toggleTbl(this)">&#9660; Show Daily Data</button>
+    </div>
+    <div class="tbl-body hide" id="tblBody">
+      <table><thead><tr>
+        <th>Date</th><th>Impressions</th><th>Unique Reach</th><th>Clicks</th><th>Reactions</th><th>Comments</th><th>Reposts</th><th>Eng. Rate</th>
+      </tr></thead><tbody id="tblRows"></tbody></table>
+    </div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="exp-bar">
+    <div><div class="exp-ttl">Export this Report</div><div class="exp-sub">Share with Solar Yaan &middot; xto100x Venture</div></div>
+    <div class="exp-btns">
+      <button class="btn btn-g" onclick="copyText()">&#128203; Copy Summary</button>
+      <button class="btn btn-or" onclick="downloadPDF()">&#11015;&#65039; Download PDF</button>
+      <button class="btn btn-ink" onclick="window.print()">&#128424;&#65039; Print / Save</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Generated by <strong>xto100x Venture</strong> &middot; LinkedIn Performance Report for <strong>Solar Yaan</strong> &middot; <span id="footerDate"></span>
+</div>
+
+<script>
+const ALL=[{date:"2026-01-01",imp:301,uniq:154,clk:47,react:16,cmt:0,rp:0,er:0.209302},{date:"2026-01-02",imp:231,uniq:92,clk:86,react:6,cmt:0,rp:0,er:0.398268},{date:"2026-01-03",imp:124,uniq:52,clk:39,react:2,cmt:0,rp:0,er:0.330645},{date:"2026-01-04",imp:118,uniq:63,clk:34,react:0,cmt:1,rp:0,er:0.29661},{date:"2026-01-05",imp:94,uniq:44,clk:27,react:0,cmt:0,rp:0,er:0.287234},{date:"2026-01-06",imp:732,uniq:338,clk:163,react:14,cmt:1,rp:0,er:0.243169},{date:"2026-01-07",imp:374,uniq:189,clk:78,react:4,cmt:0,rp:0,er:0.219251},{date:"2026-01-08",imp:213,uniq:73,clk:67,react:1,cmt:0,rp:0,er:0.319249},{date:"2026-01-09",imp:255,uniq:71,clk:69,react:1,cmt:0,rp:0,er:0.27451},{date:"2026-01-10",imp:86,uniq:48,clk:19,react:4,cmt:0,rp:0,er:0.267442},{date:"2026-01-11",imp:151,uniq:46,clk:20,react:0,cmt:0,rp:0,er:0.13245},{date:"2026-01-12",imp:249,uniq:36,clk:63,react:3,cmt:0,rp:0,er:0.26506},{date:"2026-01-13",imp:255,uniq:111,clk:18,react:18,cmt:0,rp:0,er:0.141176},{date:"2026-01-14",imp:303,uniq:156,clk:29,react:14,cmt:0,rp:0,er:0.141914},{date:"2026-01-15",imp:643,uniq:263,clk:50,react:22,cmt:0,rp:0,er:0.111975},{date:"2026-01-16",imp:577,uniq:280,clk:34,react:10,cmt:0,rp:0,er:0.076256},{date:"2026-01-17",imp:966,uniq:429,clk:560,react:32,cmt:0,rp:1,er:0.613872},{date:"2026-01-18",imp:1408,uniq:561,clk:715,react:44,cmt:0,rp:0,er:0.539062},{date:"2026-01-19",imp:1112,uniq:585,clk:593,react:33,cmt:1,rp:0,er:0.563849},{date:"2026-01-20",imp:1725,uniq:536,clk:829,react:65,cmt:0,rp:1,er:0.518841},{date:"2026-01-21",imp:1088,uniq:453,clk:345,react:43,cmt:-1,rp:0,er:0.355699},{date:"2026-01-22",imp:424,uniq:159,clk:179,react:7,cmt:1,rp:0,er:0.441038},{date:"2026-01-23",imp:803,uniq:205,clk:199,react:20,cmt:0,rp:0,er:0.272727},{date:"2026-01-24",imp:302,uniq:135,clk:83,react:6,cmt:0,rp:0,er:0.294702},{date:"2026-01-25",imp:221,uniq:89,clk:55,react:3,cmt:0,rp:0,er:0.262443},{date:"2026-01-26",imp:287,uniq:128,clk:88,react:19,cmt:0,rp:0,er:0.372822},{date:"2026-01-27",imp:184,uniq:86,clk:66,react:9,cmt:0,rp:0,er:0.407609},{date:"2026-01-28",imp:713,uniq:356,clk:168,react:23,cmt:1,rp:0,er:0.269285},{date:"2026-01-29",imp:334,uniq:135,clk:71,react:6,cmt:0,rp:0,er:0.230539},{date:"2026-01-30",imp:329,uniq:92,clk:142,react:4,cmt:0,rp:0,er:0.443769},{date:"2026-01-31",imp:375,uniq:95,clk:96,react:2,cmt:0,rp:0,er:0.261333},{date:"2026-02-01",imp:279,uniq:92,clk:77,react:6,cmt:0,rp:0,er:0.297491},{date:"2026-02-02",imp:174,uniq:76,clk:18,react:1,cmt:0,rp:0,er:0.109195},{date:"2026-02-03",imp:246,uniq:85,clk:94,react:8,cmt:0,rp:0,er:0.414634},{date:"2026-02-04",imp:328,uniq:80,clk:79,react:4,cmt:0,rp:0,er:0.253049},{date:"2026-02-05",imp:171,uniq:77,clk:46,react:4,cmt:0,rp:0,er:0.292398},{date:"2026-02-06",imp:254,uniq:77,clk:114,react:6,cmt:0,rp:0,er:0.472441},{date:"2026-02-07",imp:125,uniq:55,clk:56,react:4,cmt:0,rp:0,er:0.48},{date:"2026-02-08",imp:158,uniq:71,clk:16,react:3,cmt:0,rp:0,er:0.120253},{date:"2026-02-09",imp:148,uniq:51,clk:34,react:1,cmt:0,rp:0,er:0.236486},{date:"2026-02-10",imp:235,uniq:52,clk:47,react:1,cmt:0,rp:0,er:0.204255},{date:"2026-02-11",imp:116,uniq:37,clk:16,react:0,cmt:0,rp:0,er:0.137931},{date:"2026-02-12",imp:110,uniq:23,clk:19,react:3,cmt:1,rp:0,er:0.209091},{date:"2026-02-13",imp:144,uniq:50,clk:40,react:3,cmt:0,rp:0,er:0.298611},{date:"2026-02-14",imp:752,uniq:356,clk:111,react:32,cmt:1,rp:0,er:0.191489},{date:"2026-02-15",imp:399,uniq:197,clk:48,react:6,cmt:0,rp:0,er:0.135338},{date:"2026-02-16",imp:691,uniq:322,clk:357,react:25,cmt:0,rp:0,er:0.552822},{date:"2026-02-17",imp:305,uniq:112,clk:103,react:4,cmt:0,rp:0,er:0.35082},{date:"2026-02-18",imp:73,uniq:35,clk:38,react:2,cmt:0,rp:0,er:0.547945},{date:"2026-02-19",imp:82,uniq:35,clk:21,react:1,cmt:0,rp:0,er:0.268293},{date:"2026-02-20",imp:857,uniq:285,clk:70,react:11,cmt:0,rp:0,er:0.094516},{date:"2026-02-21",imp:341,uniq:119,clk:97,react:1,cmt:1,rp:0,er:0.290323},{date:"2026-02-22",imp:147,uniq:82,clk:2,react:0,cmt:0,rp:0,er:0.013605},{date:"2026-02-23",imp:989,uniq:546,clk:360,react:18,cmt:2,rp:0,er:0.384226},{date:"2026-02-24",imp:1351,uniq:684,clk:251,react:29,cmt:0,rp:0,er:0.207254},{date:"2026-02-25",imp:536,uniq:300,clk:78,react:13,cmt:0,rp:0,er:0.169776},{date:"2026-02-26",imp:195,uniq:99,clk:41,react:2,cmt:0,rp:0,er:0.220513},{date:"2026-02-27",imp:2957,uniq:1513,clk:947,react:42,cmt:5,rp:2,er:0.336828},{date:"2026-02-28",imp:799,uniq:331,clk:160,react:11,cmt:2,rp:0,er:0.216521},{date:"2026-03-01",imp:286,uniq:129,clk:48,react:0,cmt:0,rp:0,er:0.167832},{date:"2026-03-02",imp:517,uniq:239,clk:59,react:20,cmt:0,rp:0,er:0.152805},{date:"2026-03-03",imp:298,uniq:165,clk:32,react:17,cmt:0,rp:0,er:0.16443},{date:"2026-03-04",imp:285,uniq:124,clk:65,react:1,cmt:2,rp:0,er:0.238596},{date:"2026-03-05",imp:455,uniq:74,clk:50,react:5,cmt:0,rp:0,er:0.120879},{date:"2026-03-06",imp:156,uniq:73,clk:34,react:2,cmt:0,rp:0,er:0.230769},{date:"2026-03-07",imp:103,uniq:61,clk:21,react:2,cmt:0,rp:0,er:0.223301},{date:"2026-03-08",imp:252,uniq:148,clk:20,react:20,cmt:0,rp:0,er:0.15873},{date:"2026-03-09",imp:913,uniq:426,clk:218,react:30,cmt:1,rp:0,er:0.272727},{date:"2026-03-10",imp:908,uniq:387,clk:158,react:20,cmt:1,rp:0,er:0.197137},{date:"2026-03-11",imp:259,uniq:117,clk:44,react:3,cmt:0,rp:0,er:0.181467},{date:"2026-03-12",imp:145,uniq:64,clk:27,react:1,cmt:-2,rp:0,er:0.17931},{date:"2026-03-13",imp:144,uniq:52,clk:49,react:5,cmt:1,rp:0,er:0.381944},{date:"2026-03-14",imp:155,uniq:63,clk:31,react:1,cmt:0,rp:0,er:0.206452},{date:"2026-03-15",imp:227,uniq:108,clk:61,react:4,cmt:0,rp:0,er:0.286344},{date:"2026-03-16",imp:204,uniq:66,clk:48,react:4,cmt:1,rp:0,er:0.259804},{date:"2026-03-17",imp:106,uniq:66,clk:19,react:3,cmt:0,rp:0,er:0.207547},{date:"2026-03-18",imp:313,uniq:124,clk:34,react:14,cmt:0,rp:0,er:0.153355},{date:"2026-03-19",imp:489,uniq:183,clk:82,react:31,cmt:0,rp:1,er:0.233129},{date:"2026-03-20",imp:176,uniq:81,clk:36,react:7,cmt:0,rp:0,er:0.244318},{date:"2026-03-21",imp:395,uniq:191,clk:290,react:22,cmt:0,rp:0,er:0.789873},{date:"2026-03-22",imp:770,uniq:287,clk:417,react:33,cmt:1,rp:0,er:0.585714},{date:"2026-03-23",imp:1125,uniq:503,clk:521,react:36,cmt:1,rp:0,er:0.496},{date:"2026-03-24",imp:587,uniq:247,clk:195,react:15,cmt:0,rp:0,er:0.357751},{date:"2026-03-25",imp:255,uniq:122,clk:92,react:6,cmt:0,rp:0,er:0.384314},{date:"2026-03-26",imp:1127,uniq:370,clk:499,react:47,cmt:0,rp:1,er:0.485359},{date:"2026-03-27",imp:1238,uniq:633,clk:206,react:17,cmt:13,rp:0,er:0.19063},{date:"2026-03-28",imp:514,uniq:249,clk:203,react:14,cmt:1,rp:0,er:0.424125},{date:"2026-03-29",imp:197,uniq:106,clk:74,react:6,cmt:0,rp:0,er:0.406091},{date:"2026-03-30",imp:276,uniq:78,clk:79,react:1,cmt:0,rp:0,er:0.289855},{date:"2026-03-31",imp:307,uniq:79,clk:133,react:10,cmt:0,rp:0,er:0.465798},{date:"2026-04-01",imp:479,uniq:170,clk:61,react:21,cmt:0,rp:0,er:0.17119},{date:"2026-04-02",imp:767,uniq:271,clk:84,react:40,cmt:0,rp:1,er:0.162973},{date:"2026-04-03",imp:1853,uniq:979,clk:236,react:44,cmt:0,rp:0,er:0.151106},{date:"2026-04-04",imp:1169,uniq:583,clk:78,react:27,cmt:2,rp:1,er:0.092387},{date:"2026-04-05",imp:483,uniq:252,clk:77,react:8,cmt:1,rp:0,er:0.178054},{date:"2026-04-06",imp:549,uniq:195,clk:73,react:9,cmt:0,rp:0,er:0.149362},{date:"2026-04-07",imp:606,uniq:217,clk:73,react:15,cmt:0,rp:0,er:0.145215},{date:"2026-04-08",imp:543,uniq:309,clk:150,react:9,cmt:-1,rp:1,er:0.292818},{date:"2026-04-09",imp:1877,uniq:1102,clk:211,react:34,cmt:1,rp:0,er:0.13106},{date:"2026-04-10",imp:931,uniq:496,clk:438,react:18,cmt:1,rp:0,er:0.49087},{date:"2026-04-11",imp:1041,uniq:517,clk:253,react:12,cmt:1,rp:0,er:0.255524},{date:"2026-04-12",imp:395,uniq:253,clk:92,react:9,cmt:0,rp:0,er:0.255696},{date:"2026-04-13",imp:720,uniq:406,clk:189,react:11,cmt:0,rp:0,er:0.277778},{date:"2026-04-14",imp:868,uniq:315,clk:160,react:17,cmt:0,rp:0,er:0.203917}];
+
+const SLOTS=[
+  {id:"s0",month:"January",  label:"Jan 1-15",  from:"2026-01-01",to:"2026-01-15",current:false},
+  {id:"s1",month:"January",  label:"Jan 16-31", from:"2026-01-16",to:"2026-01-31",current:false},
+  {id:"s2",month:"February", label:"Feb 1-14",  from:"2026-02-01",to:"2026-02-14",current:false},
+  {id:"s3",month:"February", label:"Feb 15-28", from:"2026-02-15",to:"2026-02-28",current:false},
+  {id:"s4",month:"March",    label:"Mar 1-15",  from:"2026-03-01",to:"2026-03-15",current:false},
+  {id:"s5",month:"March",    label:"Mar 16-31", from:"2026-03-16",to:"2026-03-31",current:false},
+  {id:"s6",month:"April",    label:"Apr 1-14",  from:"2026-04-01",to:"2026-04-14",current:true},
+];
+let activeSlot=4;
+const NOW_IDX=6;
+const CH={};
+
+function sliceSlot(i){const s=SLOTS[i];return ALL.filter(d=>d.date>=s.from&&d.date<=s.to)}
+function sm(a,k){return a.reduce((s,d)=>s+Math.max(0,d[k]||0),0)}
+function smR(a,k){return a.reduce((s,d)=>s+(d[k]||0),0)}
+function av(a,k){return a.length?a.reduce((s,d)=>s+(d[k]||0),0)/a.length:0}
+function pt(c,b){if(!b||b===0)return null;return((c-b)/Math.abs(b))*100}
+function fN(n){n=Math.round(n);if(n>=1e6)return(n/1e6).toFixed(1)+"M";if(n>=1000)return(n/1000).toFixed(1)+"k";return n.toLocaleString()}
+function fP(v){return(v*100).toFixed(1)+"%"}
+function fD(d){if(d===null)return"&#8212;";return(d>=0?"&#8593; ":"&#8595; ")+Math.abs(d).toFixed(1)+"%"}
+function dl(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}
+function getComp(){return sliceSlot(activeSlot)}
+function getLbl(){return SLOTS[activeSlot].month+" · "+SLOTS[activeSlot].label}
+function chip(d){if(d===null)return"";return'<span class="chip '+(d>=0?"chip-up":"chip-dn")+'">'+(d>=0?"&#8593;":"&#8595;")+" "+Math.abs(d).toFixed(1)+"%</span>"}
+
+function buildTabs(){buildPeriodSelect();}/* legacy shim */
+function buildPeriodSelect(){
+  const sel=document.getElementById("periodSelect");
+  if(!sel)return;
+  /* group slots by month for <optgroup> */
+  const groups={};
+  SLOTS.forEach((s,i)=>{
+    if(i===NOW_IDX)return;
+    if(!groups[s.month])groups[s.month]=[];
+    groups[s.month].push({s,i});
+  });
+  sel.innerHTML=Object.entries(groups).map(([month,items])=>
+    '<optgroup label="'+month+'">'+
+    items.map(({s,i})=>'<option value="'+i+'"'+(i===activeSlot?' selected':'')+'>'+s.label+'</option>').join("")+
+    '</optgroup>'
+  ).join("");
+}
+
+function buildHero(){
+  const rx=sliceSlot(NOW_IDX),comp=getComp(),lbl=getLbl();
+  const ri=sm(rx,"imp"),ru=sm(rx,"uniq"),rc=sm(rx,"clk"),re=av(rx,"er");
+  const ci=sm(comp,"imp"),cu=sm(comp,"uniq"),cc=sm(comp,"clk"),ce=av(comp,"er");
+  const days=rx.length;
+  const items=[
+    {l:"Total Impressions",v:fN(ri),s:fN(Math.round(ri/days))+"/day avg",d:pt(ri,ci),acc:false},
+    {l:"Unique Reach",v:fN(ru),s:fN(Math.round(ru/days))+"/day avg",d:pt(ru,cu),acc:false},
+    {l:"Total Clicks",v:fN(rc),s:fN(Math.round(rc/days))+"/day avg",d:pt(rc,cc),acc:false},
+    {l:"Avg Eng. Rate",v:fP(re),s:"LinkedIn avg: 2.0%",d:pt(re,ce),acc:true},
+  ];
+  document.getElementById("heroNums").innerHTML=items.map(it=>{
+    const cc2=it.d===null?"":(it.d>=0?"hchip-up":"hchip-dn");
+    const ct=it.d===null?"":(it.d>=0?"&#8593;":"&#8595;")+" "+Math.abs(it.d).toFixed(1)+"% vs "+lbl;
+    return'<div class="hn"><div class="hn-lbl">'+it.l+'</div><div class="hn-val '+(it.acc?"acc":"")+'">'+it.v+'</div><div class="hn-sub">'+it.s+(it.d!==null?'<span class="hchip '+cc2+'">'+ct+"</span>":"")+'</div></div>';
+  }).join("");
+}
+
+function buildHComp(){
+  const rx=sliceSlot(NOW_IDX),comp=getComp(),lbl=getLbl();
+  const sNow=SLOTS[NOW_IDX],sComp=SLOTS[activeSlot];
+  const metrics=[
+    {ico:"&#128065;",l:"Impressions",desc:"Times posts appeared in LinkedIn feeds",nowV:sm(rx,"imp"),compV:sm(comp,"imp"),f:fN,avgNow:sm(rx,"imp")/rx.length,avgComp:sm(comp,"imp")/Math.max(1,comp.length)},
+    {ico:"&#127919;",l:"Unique Reach",desc:"Distinct members who saw posts",nowV:sm(rx,"uniq"),compV:sm(comp,"uniq"),f:fN,avgNow:sm(rx,"uniq")/rx.length,avgComp:sm(comp,"uniq")/Math.max(1,comp.length)},
+    {ico:"&#128433;&#65039;",l:"Clicks",desc:"All clicks — links, company name, see more",nowV:sm(rx,"clk"),compV:sm(comp,"clk"),f:fN,avgNow:sm(rx,"clk")/rx.length,avgComp:sm(comp,"clk")/Math.max(1,comp.length)},
+    {ico:"&#10084;&#65039;",l:"Reactions",desc:"Likes, celebrates, insightful etc.",nowV:sm(rx,"react"),compV:sm(comp,"react"),f:fN,avgNow:sm(rx,"react")/rx.length,avgComp:sm(comp,"react")/Math.max(1,comp.length)},
+    {ico:"&#128172;",l:"Comments",desc:"Direct replies — strongest engagement signal",nowV:Math.max(0,smR(rx,"cmt")),compV:Math.max(0,smR(comp,"cmt")),f:fN,avgNow:0,avgComp:0},
+    {ico:"&#128202;",l:"Avg Eng. Rate",desc:"(Clicks + Reactions + Comments + Reposts) &divide; Impressions",nowV:av(rx,"er"),compV:av(comp,"er"),f:fP,avgNow:0,avgComp:0,isRate:true},
+  ];
+  const nowLbl=sNow.month+" · "+sNow.label+" ("+rx.length+" days)";
+  const compLbl=sComp.month+" · "+sComp.label+" ("+comp.length+" days)";
+  let html='<div class="hcomp-head">';
+  html+='<div class="hcomp-head-cell label-head">Metric</div>';
+  html+='<div class="hcomp-head-cell now-head">&#128640; '+nowLbl+'<span class="hcomp-dates">xto100x managed period</span></div>';
+  html+='<div class="hcomp-head-cell comp-head">&#9711; '+compLbl+'<span class="hcomp-dates">Before onboarding</span></div>';
+  html+="</div>";
+  metrics.forEach((m,i)=>{
+    const d=pt(m.nowV,m.compV);
+    const cls=d===null?"na":d>=0?"up":"dn";
+    const deltaHtml=d!==null?'<span class="hc-delta '+cls+'">'+fD(d)+"</span>":"";
+    const maxV=Math.max(m.nowV,m.compV)||1;
+    const nowPct=+(m.nowV/maxV*100).toFixed(1);
+    const compPct=+(m.compV/maxV*100).toFixed(1);
+    html+='<div class="hcomp-row '+(i%2===1?"alt":"")+'">';
+    html+='<div class="hc-label"><div class="hc-lbl">'+m.ico+" "+m.l+'</div><div class="hc-desc">'+m.desc+"</div></div>";
+    /* wrap both value cells so mobile can flex them */
+    html+='<div class="hc-vals-row">';
+    html+='<div class="hc-now"><div class="hc-period-lbl">'+SLOTS[NOW_IDX].label+'</div><div class="hc-val orange">'+m.f(m.nowV)+"</div>";
+    if(!m.isRate&&m.avgNow)html+='<div class="hc-avg">'+fN(Math.round(m.avgNow))+"/day</div>";
+    html+=deltaHtml+"</div>";
+    html+='<div class="hc-comp"><div class="hc-period-lbl">'+SLOTS[activeSlot].label+'</div><div class="hc-val">'+m.f(m.compV)+"</div>";
+    if(!m.isRate&&m.avgComp)html+='<div class="hc-avg">'+fN(Math.round(m.avgComp))+"/day</div>";
+    html+="</div></div>";
+    /* mini visual bars spanning full row width */
+    html+='<div class="hcomp-row-mini">';
+    html+='<div class="mini-bar-item"><div class="mini-bar-label">'+SLOTS[NOW_IDX].label+'</div><div class="mini-bar-track"><div class="mini-bar-fill orange" style="width:'+nowPct+'%"></div></div><div class="mini-bar-vals"><span class="mini-bar-val" style="color:var(--orange)">'+m.f(m.nowV)+'</span></div></div>';
+    html+='<div class="mini-bar-item"><div class="mini-bar-label">'+SLOTS[activeSlot].label+'</div><div class="mini-bar-track"><div class="mini-bar-fill grey" style="width:'+compPct+'%"></div></div><div class="mini-bar-vals"><span class="mini-bar-val">'+m.f(m.compV)+'</span></div></div>';
+    html+="</div></div>";
+  });
+  document.getElementById("hcomp").innerHTML=html;
+  const lbl2="Apr 1-14 vs "+lbl;
+  document.getElementById("stripLbl").textContent=lbl2;
+  document.getElementById("barSub").textContent="Apr 1-14 (orange) vs "+lbl+" (grey)";
+}
+
+function buildSlotsTable(){
+  const rx=sliceSlot(NOW_IDX),ri=sm(rx,"imp");
+  document.getElementById("slotsBody").innerHTML=SLOTS.map((s,i)=>{
+    const data=sliceSlot(i),imp=sm(data,"imp"),uniq=sm(data,"uniq"),clk=sm(data,"clk"),react=sm(data,"react"),er=av(data,"er"),days=data.length;
+    const d=i!==NOW_IDX?pt(ri,imp):null;
+    const isNow=i===NOW_IDX,isActive=i===activeSlot;
+    const deltaHtml=isNow?'<span class="now-tag">YOUR PERIOD</span>':(d!==null?'<span class="chip '+(d>=0?'chip-up':'chip-dn')+'">'+(d>=0?'&#8593;':'&#8595;')+' '+Math.abs(d).toFixed(1)+'%</span>':'');
+    return'<tr class="'+(isNow?"current-row":"")+" "+(isActive?"active-row":"")+'" onclick="'+(isNow?"":"switchSlot("+i+",null)")+'">'+
+    '<td class="'+(isNow?"td-slot-now":"td-slot")+'">'+s.month+(isNow?" &#128640;":"")+'</td>'+
+    '<td class="'+(isNow?"td-slot-now":"td-slot")+'">'+s.label+'</td>'+
+    '<td style="color:var(--muted);font-size:13px">'+days+'</td>'+
+    '<td class="td-big">'+fN(imp)+'</td>'+
+    '<td class="td-med">'+fN(Math.round(imp/Math.max(1,days)))+'</td>'+
+    '<td class="td-med">'+fN(uniq)+'</td>'+
+    '<td class="td-med">'+fN(clk)+'</td>'+
+    '<td class="td-med">'+fN(react)+'</td>'+
+    '<td style="font-weight:700;color:var(--ink2)">'+fP(er)+'</td>'+
+    '<td>'+deltaHtml+"</td></tr>";
+  }).join("");
+}
+
+function buildBestDay(){
+  const rx=sliceSlot(NOW_IDX);if(!rx.length){document.getElementById("bestDay").innerHTML="";return;}
+  const best=rx.reduce((a,b)=>b.imp>a.imp?b:a),bestEr=rx.reduce((a,b)=>b.er>a.er?b:a);
+  document.getElementById("bestDay").innerHTML=
+    '<div class="bd-ico">&#127942;</div>'+
+    '<div class="bd-txt"><div class="bd-title">Best Day &mdash; '+dl(best.date)+', 2026</div><div class="bd-sub">Highest single-day impressions in the Apr 1&ndash;14 managed period</div></div>'+
+    '<div class="bd-nums">'+
+    [["Impressions",fN(best.imp)],["Unique Reach",fN(best.uniq)],["Clicks",fN(best.clk)],["Reactions",fN(best.react)],["Peak Eng. Rate",fP(bestEr.er)]].map(([l,v])=>
+      '<div class="bdn"><div class="bdn-l">'+l+'</div><div class="bdn-v">'+v+"</div></div>"
+    ).join("")+"</div>";
+}
+
+function buildWoW(){
+  const rx=sliceSlot(NOW_IDX);
+  const w1=rx.filter(d=>d.date<="2026-04-07"),w2=rx.filter(d=>d.date>="2026-04-08");
+  const ms=[["&#128065; Impressions","imp",fN],["&#127919; Unique Reach","uniq",fN],["&#128433;&#65039; Clicks","clk",fN],["&#10084;&#65039; Reactions","react",fN]];
+  document.getElementById("wowGrid").innerHTML=ms.map(([l,k,f])=>{
+    const v1=sm(w1,k),v2=sm(w2,k),d=pt(v2,v1);
+    return '<div class="wow-c"><div class="wow-lbl">'+l+'</div><div class="wow-row"><div class="wow-w1">'+f(v1)+'</div><div class="wow-arr">→</div><div class="wow-w2">'+f(v2)+'</div><span class="chip '+(d!==null&&d>=0?'chip-up':'chip-dn')+'">'+(d!==null?(d>=0?'↑':'↓')+' '+Math.abs(d).toFixed(1)+'%':'—')+'</span></div><div class="wow-meta">Wk 1: Apr 1–7 ('+w1.length+' days) → Wk 2: Apr 8–14 ('+w2.length+' days)</div></div>';
+
+  }).join("");
+}
+
+function buildLine(){
+  const ctx=document.getElementById("lineChart").getContext("2d");
+  const ai=ALL.findIndex(d=>d.date>="2026-04-01");
+  if(CH.line)CH.line.destroy();
+  CH.line=new Chart(ctx,{type:"line",data:{labels:ALL.map(d=>d.date.slice(5)),datasets:[
+    {label:"Jan-Mar (Historical)",data:ALL.map((d,i)=>i<ai?d.imp:null),borderColor:"#94A3B8",backgroundColor:"rgba(148,163,184,0.07)",borderWidth:1.5,pointRadius:0,fill:true,tension:0.35,spanGaps:false},
+    {label:"Apr 1-14 (xto100x)",data:ALL.map((d,i)=>i>=ai?d.imp:null),borderColor:"#F5620F",backgroundColor:"rgba(245,98,15,0.12)",borderWidth:2.5,pointRadius:0,fill:true,tension:0.35,spanGaps:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:700},interaction:{mode:"index",intersect:false},plugins:{
+    legend:{position:"top",labels:{font:{family:"Inter",size:13,weight:"600"},color:"#4A4845",usePointStyle:true,boxHeight:6,padding:18}},
+    tooltip:{backgroundColor:"#0A0E1A",titleFont:{family:"Inter",size:14,weight:"700"},bodyFont:{family:"Inter",size:13},padding:13,cornerRadius:10,callbacks:{label:c=>" "+c.dataset.label+": "+(c.raw?.toLocaleString()||"")}}
+  },scales:{
+    x:{grid:{display:false},ticks:{font:{family:"Inter",size:12},color:"#8A8780",maxTicksLimit:14,maxRotation:0}},
+    y:{grid:{color:"rgba(0,0,0,0.04)"},ticks:{font:{family:"Inter",size:12},color:"#8A8780",callback:v=>v>=1000?(v/1000).toFixed(1)+"k":v}}
+  }}});
+}
+
+function buildBar(){
+  const ctx=document.getElementById("barChart").getContext("2d");
+  const rx=sliceSlot(NOW_IDX),comp=getComp(),lbl=getLbl();
+  if(CH.bar)CH.bar.destroy();
+  /* Use percentage-of-max normalised bars so all 4 metrics are visually comparable,
+     with actual values shown in tooltips */
+  const nowVals=[sm(rx,"imp"),sm(rx,"uniq"),sm(rx,"clk"),sm(rx,"react")];
+  const compVals=[sm(comp,"imp"),sm(comp,"uniq"),sm(comp,"clk"),sm(comp,"react")];
+  const maxVal=Math.max(...nowVals,...compVals)||1;
+  const nowPct=nowVals.map(v=>+(v/maxVal*100).toFixed(1));
+  const compPct=compVals.map(v=>+(v/maxVal*100).toFixed(1));
+  CH.bar=new Chart(ctx,{type:"bar",data:{labels:["Impressions","Unique Reach","Clicks","Reactions"],datasets:[
+    {label:"Apr 1-14 (xto100x)",data:nowPct,backgroundColor:"#F5620F",borderRadius:8,borderSkipped:false},
+    {label:lbl,data:compPct,backgroundColor:"#CBD5E1",borderRadius:8,borderSkipped:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{
+    legend:{position:"top",labels:{font:{family:"Inter",size:13,weight:"600"},color:"#4A4845",usePointStyle:true,boxHeight:6,padding:16}},
+    tooltip:{backgroundColor:"#0A0E1A",titleFont:{family:"Inter",size:14,weight:"700"},bodyFont:{family:"Inter",size:13},padding:13,cornerRadius:10,
+      callbacks:{
+        label:c=>{
+          const idx=c.dataIndex;
+          const raw=c.datasetIndex===0?nowVals[idx]:compVals[idx];
+          return " "+c.dataset.label+": "+(raw>=1000?(raw/1000).toFixed(1)+"k":raw.toLocaleString());
+        }
+      }
+    }
+  },scales:{
+    x:{grid:{display:false},ticks:{font:{family:"Inter",size:13,weight:"600"},color:"#4A4845"}},
+    y:{display:false,max:110}
+  }}});
+}
+
+function buildERChart(){
+  const ctx=document.getElementById("erChart").getContext("2d");
+  const labels=SLOTS.map(s=>s.label);
+  const vals=SLOTS.map((_,i)=>+(av(sliceSlot(i),"er")*100).toFixed(2));
+  const colors=SLOTS.map((_,i)=>i===NOW_IDX?"#F5620F":i===activeSlot?"#1C2540":"#CBD5E1");
+  if(CH.er)CH.er.destroy();
+  CH.er=new Chart(ctx,{type:"bar",data:{labels,datasets:[
+    {label:"Avg Eng. Rate %",data:vals,backgroundColor:colors,borderRadius:6,borderSkipped:false},
+    {label:"LinkedIn Avg (2%)",data:SLOTS.map(()=>2),type:"line",borderColor:"rgba(220,38,38,0.55)",borderDash:[6,4],borderWidth:1.5,pointRadius:0,fill:false}
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},plugins:{
+    legend:{position:"top",labels:{font:{family:"Inter",size:13,weight:"600"},color:"#4A4845",usePointStyle:true,boxHeight:5,padding:14}},
+    tooltip:{backgroundColor:"#0A0E1A",titleFont:{family:"Inter",size:14,weight:"700"},bodyFont:{family:"Inter",size:13},padding:13,cornerRadius:10,callbacks:{label:c=>" "+c.dataset.label+": "+c.raw+"%"}}
+  },scales:{
+    x:{grid:{display:false},ticks:{font:{family:"Inter",size:12,weight:"600"},color:"#4A4845"}},
+    y:{grid:{color:"rgba(0,0,0,0.04)"},ticks:{font:{family:"Inter",size:12},color:"#8A8780",callback:v=>v+"%"}}
+  }}});
+}
+
+function buildDonut(){
+  const ctx=document.getElementById("donutChart").getContext("2d");
+  const rx=sliceSlot(NOW_IDX);
+  const clk=sm(rx,"clk"),re=sm(rx,"react"),cm=Math.max(0,smR(rx,"cmt")),rp=sm(rx,"rp");
+  if(CH.donut)CH.donut.destroy();
+  CH.donut=new Chart(ctx,{type:"doughnut",data:{labels:["Clicks","Reactions","Comments","Reposts"],datasets:[{data:[clk,re,cm,rp],backgroundColor:["#F5620F","#F0A500","#4FC3F7","#1C2540"],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:true,cutout:"65%",animation:{duration:800},plugins:{
+    legend:{position:"right",labels:{font:{family:"Inter",size:13,weight:"600"},color:"#4A4845",usePointStyle:true,padding:14,boxHeight:7}},
+    tooltip:{backgroundColor:"#0A0E1A",callbacks:{label:c=>{const t=clk+re+cm+rp;return" "+c.label+": "+c.raw+" ("+(t?((c.raw/t)*100).toFixed(1):0)+"%)"}}}
+  }}});
+}
+
+function buildTable(){
+  const rx=sliceSlot(NOW_IDX),bestDate=rx.length?rx.reduce((a,b)=>b.imp>a.imp?b:a).date:"";
+  document.getElementById("tblRows").innerHTML=rx.map(d=>
+    '<tr class="'+(d.date===bestDate?"tr-best":"")+'">'+
+    '<td class="td-date">'+d.date+(d.date===bestDate?" &#127942;":"")+'</td>'+
+    '<td class="td-nn">'+d.imp.toLocaleString()+'</td>'+
+    '<td class="td-nn">'+d.uniq.toLocaleString()+'</td>'+
+    '<td class="td-nn">'+d.clk.toLocaleString()+'</td>'+
+    '<td class="td-nn">'+Math.max(0,d.react)+'</td>'+
+    '<td class="td-nn">'+Math.max(0,d.cmt)+'</td>'+
+    '<td class="td-nn">'+d.rp+'</td>'+
+    '<td class="td-er2">'+fP(d.er)+"</td></tr>"
+  ).join("");
+}
+
+function switchSlot(idx,btn){
+  if(idx===NOW_IDX)return;
+  activeSlot=idx;
+  buildTabs();
+  refresh();
+}
+
+function refresh(){
+  buildHero();buildHComp();buildSlotsTable();buildBar();buildERChart();
+}
+
+function toggleTbl(btn){
+  const b=document.getElementById("tblBody");
+  btn.textContent=b.classList.toggle("hide")?"&#9660; Show Daily Data":"&#9650; Hide Daily Data";
+}
+
+function downloadPDF(){
+  const s=document.createElement("style");s.textContent="@page{size:A4 landscape;margin:10mm}";
+  document.head.appendChild(s);window.print();setTimeout(()=>document.head.removeChild(s),2000);
+}
+
+function copyText(){
+  const rx=sliceSlot(NOW_IDX),comp=getComp(),lbl=getLbl();
+  const ri=sm(rx,"imp"),ci=sm(comp,"imp"),di=pt(ri,ci);
+  const txt=["SOLAR YAAN - LinkedIn Performance Report","Agency: xto100x Venture",
+    "Our Period: Apr 1-14, 2026 (14 days) | Comparison: "+lbl,"",
+    "APR 1-14 RESULTS:",
+    "Impressions:   "+fN(ri)+" "+(di!==null?"("+( di>=0?"+":"")+di.toFixed(1)+"% vs "+lbl+")":""),
+    "Unique Reach:  "+fN(sm(rx,"uniq")),
+    "Clicks:        "+fN(sm(rx,"clk")),
+    "Reactions:     "+fN(sm(rx,"react")),
+    "Avg Eng. Rate: "+fP(av(rx,"er"))+" (LinkedIn avg: 2.0%)","",
+    "Generated by xto100x Venture - "+new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})
+  ].join("\n");
+  navigator.clipboard.writeText(txt).then(()=>{const b=event.target,o=b.textContent;b.textContent="Copied!";setTimeout(()=>b.textContent=o,2500);});
+}
+
+/* ── copy logo src from header into splash ── */
+(function(){
+  const hdrImg=document.querySelector(".hdr-logo");
+  const splashImg=document.getElementById("splashLogoImg");
+  if(hdrImg&&splashImg)splashImg.src=hdrImg.src;
+})();
+
+/* ── INTRO ANIMATION ── */
+function runIntro(onDone){
+  const tl=gsap.timeline({onComplete:onDone});
+  tl.to("#splashLogo",{opacity:1,y:0,duration:.55,ease:"power3.out"})
+    .to("#splashBrand",{opacity:1,y:0,duration:.5,ease:"power3.out"},"-=.25")
+    .to("#splashSub",{opacity:1,y:0,duration:.45,ease:"power3.out"},"-=.25")
+    .to("#splashBar",{opacity:1,duration:.3},"-=.1")
+    .to("#splashFill",{width:"100%",duration:1.1,ease:"power2.inOut"})
+    .to("#splashDots",{opacity:1,duration:.2},"-=.8")
+    .to(".splash-dot:nth-child(2)",{background:"#F5620F",duration:.15},"-=.55")
+    .to(".splash-dot:nth-child(3)",{background:"#F5620F",duration:.15},"-=.15")
+    .to("#intro-splash",{opacity:0,duration:.55,ease:"power2.in",delay:.18})
+    .set("#intro-splash",{display:"none"});
+}
+
+if(history.scrollRestoration)history.scrollRestoration="manual";
+window.addEventListener("beforeunload",()=>window.scrollTo(0,0));
+document.addEventListener("DOMContentLoaded",()=>{window.scrollTo(0,0);
+  document.getElementById("footerDate").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  /* copy logo to splash */
+  const hdrImg=document.querySelector(".hdr-logo");
+  const splashImg=document.getElementById("splashLogoImg");
+  if(hdrImg&&splashImg)splashImg.src=hdrImg.src;
+  /* build all charts then run intro */
+  buildTabs();buildLine();buildDonut();buildTable();buildBestDay();buildWoW();refresh();
+  if(typeof gsap!=="undefined"){
+    runIntro(()=>{});
+  } else {
+    document.getElementById("intro-splash").style.display="none";
+  }
+});
+</script>
+</body>
+</html>
